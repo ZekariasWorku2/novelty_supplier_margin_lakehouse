@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: bronze
+    database: "{{ env_var('SNOWFLAKE_LAKE_DATABASE') }}"
+    schema: bronze
+    loader: Snowflake COPY from S3 landing
+    tables:
+      - name: products
+      - name: product_categories
+      - name: suppliers
+      - name: purchase_orders
+      - name: purchase_order_lines
+      - name: invoices
+      - name: invoice_lines
+      - name: supplier_price_lists

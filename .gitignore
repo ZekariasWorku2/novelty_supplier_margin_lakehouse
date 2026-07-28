@@ -1,0 +1,16 @@
+.env
+.venv/
+build/
+logs/
+data/extracts/
+data/supplier_files/generated_*.csv
+target/
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+config/snowflake_trust_values.env
+*.pem
+*.key
+.DS_Store
+
+.snowvenv/

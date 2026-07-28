@@ -1,0 +1,68 @@
+version: 2
+
+models:
+  - name: stg_products
+    description: Cleaned and conformed product records.
+    columns:
+      - name: stock_item_id
+        tests: [not_null, unique]
+      - name: supplier_id
+        tests: [not_null]
+
+  - name: stg_suppliers
+    description: Current supplier records.
+    columns:
+      - name: supplier_id
+        tests: [not_null, unique]
+
+  - name: stg_purchase_order_lines
+    columns:
+      - name: purchase_order_line_id
+        tests: [not_null, unique]
+      - name: expected_unit_cost
+        tests: [not_null]
+
+  - name: stg_invoice_lines
+    columns:
+      - name: invoice_line_id
+        tests: [not_null, unique]
+      - name: stock_item_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('stg_products')
+                field: stock_item_id
+
+  - name: supplier_cost_history
+    columns:
+      - name: supplier_id
+        tests: [not_null]
+      - name: stock_item_id
+        tests: [not_null]
+      - name: unit_cost
+        tests: [not_null]
+
+  - name: sales_with_cost
+    description: Invoice-line sales matched to the latest supplier cost effective on or before the sale date.
+    columns:
+      - name: invoice_line_id
+        tests: [not_null, unique]
+      - name: cost_effective_date
+        tests: [not_null]
+
+  - name: mart_product_margin_monthly
+    description: Monthly product gross-margin metrics.
+    columns:
+      - name: month_start
+        tests: [not_null]
+      - name: stock_item_id
+        tests: [not_null]
+
+  - name: mart_supplier_cost_performance
+    description: Monthly supplier cost and downstream sales performance.
+
+  - name: mart_margin_erosion
+    description: Product-month exceptions for declining margins and high-sales/low-margin products.
+
+  - name: mart_category_profitability
+    description: Monthly profitability summarized by product category.
